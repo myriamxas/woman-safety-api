@@ -1,1 +1,1 @@
-# woman-safety-api
+This API lets women report unsafe places and see all reports. Each report has a location, a description, and an automatic ID. Users can add a report and view all reports or only those from a specific location. The API runs with FastAPI and Uvicorn, and reports are stored in memory. Later, it could be improved with user login, timestamps, and a map to show reports.
