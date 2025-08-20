@@ -1,0 +1,17 @@
+from fastapi import FastAPI
+
+app = FastAPI()
+reports = []
+
+@app.post("/report")
+def add_report(location: str, description: str):
+    report = {"id": len(reports)+1, "location": location, "description": description}
+    reports.append(report)
+    return {"message": "Report added", "report": report}
+
+@app.get("/reports")
+def get_reports(location: str = None):
+    if location:
+        filtered = [r for r in reports if r["location"].lower() == location.lower()]
+        return {"reports": filtered}
+    return {"reports": reports}
